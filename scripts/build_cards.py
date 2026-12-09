@@ -71,7 +71,7 @@ def frame(w, h, body):
   <rect x="10" y="10" width="{iw}" height="{ih}" rx="22" fill="none" stroke="url(#edge)" stroke-width="3" filter="url(#glow)" class="pulse"/>
   <g clip-path="url(#card)">
     <rect x="10" y="10" width="{iw}" height="{ih}" fill="url(#bg)"/>
-    <g class="drift"><rect x="10" y="10" width="{iw}" height="{ih}" fill="url(#aur1)"/></g>
+    <g class="drift"><rect x="-110" y="10" width="{iw + 240}" height="{ih}" fill="url(#aur1)"/></g>
     <rect x="10" y="10" width="{iw}" height="{ih}" fill="url(#aur2)"/>
   </g>
   <rect x="10" y="10" width="{iw}" height="{ih}" rx="22" fill="none" stroke="url(#edge)" stroke-opacity=".8" stroke-width="1.5"/>
