@@ -5,7 +5,7 @@
 ## The city I built this year
 
 <p align="center">
-  <img src="./profile-3d-contrib/profile-night-green.svg" width="100%" alt="ChamathShyamantha contribution city" />
+  <img src="./assets/city.svg" width="100%" alt="ChamathShyamantha contribution city" />
 </p>
 
 <p align="center"><sub>Every building is a day; taller means more contributions.</sub></p>

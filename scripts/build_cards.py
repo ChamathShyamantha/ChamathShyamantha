@@ -161,6 +161,20 @@ def landmarks(repos):
     return frame(860, 68 + rows * (h + 16) + 26, "\n".join(parts))
 
 
+def city():
+    """Wrap the 3D skyline in the same rounded aurora frame as the other cards."""
+    src = os.path.join(OUT, "..", "profile-3d-contrib", "profile-city-teal.svg")
+    if not os.path.exists(src):
+        return None
+    data = base64.b64encode(open(src, "rb").read()).decode()
+    iw = 840
+    ih = round(iw * 850 / 1280)
+    body = f"""  <clipPath id="cityclip"><rect x="10" y="10" width="{iw}" height="{ih}" rx="22"/></clipPath>
+  <image href="data:image/svg+xml;base64,{data}" x="10" y="10" width="{iw}" height="{ih}" clip-path="url(#cityclip)"/>
+  <rect x="10" y="10" width="{iw}" height="{ih}" rx="22" fill="none" stroke="url(#edge)" stroke-opacity=".8" stroke-width="1.5"/>"""
+    return frame(iw + 20, ih + 20, body)
+
+
 def main():
     user = get_json(f"https://api.github.com/users/{USER}")
     repos = get_json(f"https://api.github.com/users/{USER}/repos?per_page=100&type=owner")
@@ -185,6 +199,9 @@ def main():
     files = {"hero.svg": hero(user, langs, contrib, user["public_repos"]),
              "population.svg": population(stars, contrib, user["public_repos"], user["followers"]),
              "landmarks.svg": landmarks(picks[:4])}
+    city_svg = city()
+    if city_svg:
+        files["city.svg"] = city_svg
     for fname, svg in files.items():
         with open(os.path.join(OUT, fname), "w", encoding="utf-8") as f:
             f.write(svg)
